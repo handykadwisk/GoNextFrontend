@@ -1,0 +1,513 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0b09;
+  --panel: rgba(20, 18, 15, 0.76);
+  --panel-strong: rgba(28, 24, 20, 0.92);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f7f1e8;
+  --muted: #b4a99a;
+  --accent: #d49b4a;
+  --accent-2: #8ad7c4;
+  --accent-3: #f05d5e;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(212, 155, 74, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(138, 215, 196, 0.14), transparent 28%),
+    linear-gradient(180deg, #0e0c0a 0%, #090807 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+main {
+  display: block;
+  width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.04), transparent 22%),
+    radial-gradient(circle at 80% 15%, rgba(255, 255, 255, 0.05), transparent 20%),
+    radial-gradient(circle at 50% 90%, rgba(212, 155, 74, 0.08), transparent 28%);
+}
+
+.app-shell {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.eyebrow,
+.card-label {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  max-width: 10ch;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.lede,
+.subtle,
+.quick-copy span,
+.mini-stats span,
+.reward-meta,
+.challenge-meta,
+.activity-item time,
+.selection-meta,
+.muted,
+.promo-card .muted {
+  color: var(--muted);
+}
+
+.lede {
+  max-width: 62ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+.status-pill,
+.panel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.status-pill {
+  margin-top: 18px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 6px rgba(138, 215, 196, 0.12);
+}
+
+.hero-card,
+.panel {
+  background: linear-gradient(180deg, rgba(28, 24, 20, 0.9), rgba(18, 16, 13, 0.92));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-xl);
+}
+
+.hero-card {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.balance-panel {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(212, 155, 74, 0.18), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(212, 155, 74, 0.18);
+}
+
+.balance-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 0 4px;
+}
+
+.balance-row strong {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+}
+
+.progress-block {
+  margin-top: 16px;
+}
+
+.progress-meta,
+.reward-top,
+.challenge-top,
+.panel-head,
+.quick-copy,
+.activity-item,
+.level-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+  margin-top: 10px;
+}
+
+#progressFill,
+.challenge-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 220ms ease;
+}
+
+#progressFill {
+  background: linear-gradient(90deg, var(--accent), #f8d38e);
+}
+
+.hero-actions {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.action-btn,
+.reward-btn,
+.choice-btn {
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 700;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), #f1bf72);
+  color: #17120c;
+}
+
+.secondary-btn {
+  background: rgba(138, 215, 196, 0.12);
+  color: var(--text);
+  border: 1px solid rgba(138, 215, 196, 0.22);
+}
+
+.ghost-btn,
+.reward-btn,
+.action-btn,
+.choice-btn {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.ghost-btn:hover,
+.action-btn:hover,
+.reward-btn:hover,
+.choice-btn:hover,
+.selection-item:hover,
+.product-item:hover,
+.reward-item:hover,
+.challenge-item:hover,
+.level-item:hover,
+.activity-item:hover {
+  transform: translateY(-1px);
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-stats article,
+.promo-card,
+.quick-copy,
+.reward-item,
+.challenge-item,
+.level-item,
+.activity-item,
+.selection-item,
+.product-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.mini-stats article {
+  padding: 16px;
+}
+
+.mini-stats strong,
+.quick-copy strong,
+.reward-item strong,
+.challenge-item strong,
+.level-item strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel-wide {
+  grid-column: 1 / -1;
+}
+
+.panel-head {
+  margin-bottom: 16px;
+}
+
+.selection-grid,
+.product-grid,
+.reward-list,
+.challenge-list,
+.membership-grid,
+.activity-feed {
+  display: grid;
+  gap: 12px;
+}
+
+.selection-grid,
+.product-grid,
+.membership-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.reward-list,
+.challenge-list,
+.activity-feed {
+  grid-template-columns: 1fr;
+}
+
+.selection-item,
+.product-item,
+.reward-item,
+.challenge-item,
+.level-item {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+}
+
+.selection-item.active,
+.product-item.active {
+  border-color: rgba(212, 155, 74, 0.4);
+  background: rgba(212, 155, 74, 0.08);
+}
+
+.selection-top,
+.product-top,
+.reward-top,
+.challenge-top,
+.level-top {
+  align-items: flex-start;
+}
+
+.selection-item strong,
+.product-item strong,
+.reward-item strong,
+.challenge-item strong,
+.level-item strong {
+  font-size: 1rem;
+}
+
+.selection-item p,
+.product-item p,
+.reward-item p,
+.challenge-item p,
+.level-item p,
+.activity-item p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.promo-card {
+  padding: 18px;
+  margin-bottom: 14px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at top right, rgba(138, 215, 196, 0.12), transparent 35%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.quick-copy {
+  padding: 14px;
+  gap: 12px;
+}
+
+.quick-copy > div {
+  flex: 1;
+}
+
+.reward-item,
+.challenge-item,
+.level-item,
+.activity-item {
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.reward-item:hover,
+.challenge-item:hover,
+.level-item:hover,
+.activity-item:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.reward-btn,
+.action-btn {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.reward-btn:disabled,
+.action-btn:disabled,
+.choice-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--accent-2);
+  font-size: 0.88rem;
+}
+
+.challenge-progress {
+  margin-top: 12px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.challenge-progress > div {
+  background: linear-gradient(90deg, var(--accent-2), #d0fff3);
+}
+
+.activity-feed {
+  gap: 10px;
+}
+
+.activity-item {
+  padding: 14px 16px;
+}
+
+@media (max-width: 1100px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 18px, 1240px);
+    padding-top: 18px;
+  }
+
+  .topbar {
+    flex-direction: column;
+  }
+
+  .mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-grid,
+  .product-grid,
+  .membership-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
